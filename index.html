@@ -1,0 +1,1331 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>全港小學四年級中文科互動學習手冊（加強版）</title>
+    <!-- 載入 Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- 載入繁體中文友好字體 Noto Sans TC -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        eduDark: '#1B4F72',
+                        eduMain: '#2E86C1',
+                        eduLight: '#D6EAF8',
+                        eduBg: '#F4F7FA',
+                    },
+                    fontFamily: {
+                        sans: ['"Noto Sans TC"', '"Microsoft JhengHei"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        html {
+            font-size: 16px;
+            transition: font-size 0.2s ease;
+        }
+        /* 4 段文字大小設定 */
+        html.font-size-sm { font-size: 14px; }
+        html.font-size-md { font-size: 16px; }
+        html.font-size-lg { font-size: 19px; }
+        html.font-size-xl { font-size: 22px; }
+
+        body {
+            background-color: #F4F7FA;
+            color: #1e293b;
+            font-family: "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+        }
+        /* 隱藏釋義時的毛玻璃/遮罩溫習效果 */
+        .mask-text {
+            background-color: #cbd5e1;
+            color: transparent !important;
+            border-radius: 6px;
+            user-select: none;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        .mask-text:hover {
+            background-color: #94a3b8;
+        }
+        .mask-text.revealed {
+            background-color: transparent;
+            color: inherit !important;
+            user-select: auto;
+        }
+        /* 自訂捲軸 */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #e2e8f0;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #94a3b8;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #64748b;
+        }
+        /* 列印與 PDF 優化樣式 */
+        @media print {
+            html,
+            html.font-size-sm,
+            html.font-size-md,
+            html.font-size-lg,
+            html.font-size-xl {
+                font-size: 14px !important;
+            }
+            body {
+                background-color: #ffffff !important;
+                font-size: 11pt;
+            }
+            .no-print {
+                display: none !important;
+            }
+            .tab-section {
+                display: block !important;
+                page-break-after: always;
+            }
+            #section-quiz {
+                display: none !important;
+            }
+            .print-shadow-none {
+                box-shadow: none !important;
+                border: 1px solid #cbd5e1 !important;
+            }
+            .mask-text {
+                background-color: transparent !important;
+                color: inherit !important;
+            }
+            .print-header {
+                display: block !important;
+            }
+            .print-grid-2 {
+                display: grid !important;
+                grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+                gap: 0.75rem !important;
+            }
+        }
+        .print-header {
+            display: none;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- 僅在列印時顯示的標題頁眉 -->
+    <div class="print-header text-center border-b-2 border-eduDark pb-4 mb-6">
+        <h1 class="text-2xl font-bold text-eduDark">全港小學四年級中文科：互動學習手冊（加強版）</h1>
+        <p class="text-sm text-gray-600 mt-1">配合香港教育局《小學中國語文課程指引》編製｜詞彙・成語・修辭・錯別字・應試貼士</p>
+    </div>
+
+    <!-- 頂部導航欄 (列印時隱藏) -->
+    <header class="no-print sticky top-0 z-50 bg-eduDark text-white shadow-md">
+        <div class="max-w-7xl mx-auto px-4 py-3">
+            <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+                <!-- 標題 -->
+                <div class="flex items-center gap-3">
+                    <div class="bg-white/15 p-2 rounded-xl">
+                        <svg class="w-7 h-7 text-amber-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path>
+                        </svg>
+                    </div>
+                    <div>
+                        <h1 class="text-lg sm:text-xl font-bold tracking-wide leading-tight">全港小四中文科學習手冊</h1>
+                        <p class="text-xs text-sky-200">450+詞彙｜108成語｜24種修辭｜44組錯別字｜互動測驗</p>
+                    </div>
+                </div>
+
+                <!-- 搜尋框與工具列 -->
+                <div class="flex flex-wrap items-center gap-2">
+                    <div class="relative flex-1 sm:flex-none sm:w-64">
+                        <input type="text" id="globalSearch" placeholder="搜尋詞彙、成語、釋義或例句..."
+                            class="w-full pl-9 pr-3 py-1.5 rounded-lg text-sm text-gray-800 bg-white focus:outline-none focus:ring-2 focus:ring-amber-300 shadow-inner">
+                        <svg class="w-4 h-4 text-gray-400 absolute left-2.5 top-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                        </svg>
+                    </div>
+                    <!-- 4 段文字大小控制項 -->
+                    <div class="flex items-center bg-sky-900/60 border border-sky-500/70 rounded-lg p-0.5 text-xs" role="group" aria-label="字體大小調整">
+                        <span class="px-1.5 text-sky-200 hidden sm:inline font-medium">字體大小</span>
+                        <button type="button" data-size="sm" onclick="setFontSize('sm')" class="font-size-btn px-2 py-1 rounded text-white hover:bg-sky-700 transition" title="小 (14px)">小</button>
+                        <button type="button" data-size="md" onclick="setFontSize('md')" class="font-size-btn px-2 py-1 rounded text-white hover:bg-sky-700 transition" title="中 (16px)">中</button>
+                        <button type="button" data-size="lg" onclick="setFontSize('lg')" class="font-size-btn px-2 py-1 rounded text-white hover:bg-sky-700 transition" title="大 (19px)">大</button>
+                        <button type="button" data-size="xl" onclick="setFontSize('xl')" class="font-size-btn px-2 py-1 rounded text-white hover:bg-sky-700 transition" title="特大 (22px)">特大</button>
+                    </div>
+                    <!-- 粵語 / 國語 發音切換控制項 -->
+                    <div class="flex items-center bg-sky-900/60 border border-sky-500/70 rounded-lg p-0.5 text-xs" role="group" aria-label="發音語言切換">
+                        <span class="px-1.5 text-sky-200 hidden sm:inline font-medium">🔊 發音</span>
+                        <button type="button" data-lang="zh-HK" onclick="setVoiceLang('zh-HK')" class="voice-lang-btn px-2 py-1 rounded text-white hover:bg-sky-700 transition" title="粵語（廣東話）發音">粵語</button>
+                        <button type="button" data-lang="zh-CN" onclick="setVoiceLang('zh-CN')" class="voice-lang-btn px-2 py-1 rounded text-white hover:bg-sky-700 transition" title="國語（普通話）發音">國語</button>
+                    </div>
+                    <button id="toggleMaskBtn" onclick="toggleMaskMode()"
+                        class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium bg-sky-700 hover:bg-sky-600 transition flex items-center gap-1.5 border border-sky-500">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
+                        </svg>
+                        <span>溫習遮罩</span>
+                    </button>
+                    <button onclick="window.print()"
+                        class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium bg-amber-500 hover:bg-amber-400 text-slate-900 transition flex items-center gap-1.5 shadow">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"></path>
+                        </svg>
+                        <span>列印 / PDF</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- 分頁標籤切換 -->
+            <nav class="flex overflow-x-auto gap-1.5 mt-3 pb-1 text-sm font-medium" id="tabNav">
+                <button data-tab="overview" class="tab-btn active px-4 py-1.5 rounded-t-lg bg-white text-eduDark font-bold whitespace-nowrap transition">
+                    📊 總覽・錯別字・貼士
+                </button>
+                <button data-tab="vocab" class="tab-btn px-4 py-1.5 rounded-t-lg bg-white/10 text-white hover:bg-white/20 whitespace-nowrap transition">
+                    📚 核心分類詞彙庫 (12類)
+                </button>
+                <button data-tab="idioms" class="tab-btn px-4 py-1.5 rounded-t-lg bg-white/10 text-white hover:bg-white/20 whitespace-nowrap transition">
+                    📜 必學成語大全 (108個)
+                </button>
+                <button data-tab="rhetoric" class="tab-btn px-4 py-1.5 rounded-t-lg bg-white/10 text-white hover:bg-white/20 whitespace-nowrap transition">
+                    ✨ 修辭手法全攻略 (24種)
+                </button>
+                <button data-tab="quiz" class="tab-btn px-4 py-1.5 rounded-t-lg bg-white/10 text-white hover:bg-white/20 whitespace-nowrap transition">
+                    🎮 互動小測驗 (24題庫)
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- 搜尋狀態提示條 -->
+    <div id="searchBanner" class="hidden no-print bg-amber-100 border-b border-amber-300 text-amber-900 px-4 py-2 text-sm">
+        <div class="max-w-7xl mx-auto flex items-center justify-between">
+            <span>正在顯示符合「<strong id="searchKeyword"></strong>」的搜尋結果（已自動切換至相關內容）</span>
+            <button onclick="clearSearch()" class="text-xs underline font-bold hover:text-amber-700">清除搜尋</button>
+        </div>
+    </div>
+
+    <!-- 主內容區 -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 py-6">
+
+        <!-- 1. 總覽・錯別字・應試貼士 -->
+        <section id="section-overview" class="tab-section space-y-6">
+            <!-- 數據總覽卡片 -->
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                <div class="bg-white rounded-2xl p-5 shadow-sm border border-sky-100 print-shadow-none flex items-center gap-4">
+                    <div class="w-12 h-12 rounded-xl bg-sky-100 text-eduMain flex items-center justify-center text-2xl">📚</div>
+                    <div>
+                        <div class="text-2xl font-black text-eduDark">450+</div>
+                        <div class="text-xs text-slate-500 font-medium">高頻分類詞彙（12大類）</div>
+                    </div>
+                </div>
+                <div class="bg-white rounded-2xl p-5 shadow-sm border border-emerald-100 print-shadow-none flex items-center gap-4">
+                    <div class="w-12 h-12 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center text-2xl">📜</div>
+                    <div>
+                        <div class="text-2xl font-black text-emerald-800">108 個</div>
+                        <div class="text-xs text-slate-500 font-medium">核心必學成語（含褒貶）</div>
+                    </div>
+                </div>
+                <div class="bg-white rounded-2xl p-5 shadow-sm border border-purple-100 print-shadow-none flex items-center gap-4">
+                    <div class="w-12 h-12 rounded-xl bg-purple-100 text-purple-700 flex items-center justify-center text-2xl">✨</div>
+                    <div>
+                        <div class="text-2xl font-black text-purple-800">24 種</div>
+                        <div class="text-xs text-slate-500 font-medium">必學及進階修辭手法</div>
+                    </div>
+                </div>
+                <div class="bg-white rounded-2xl p-5 shadow-sm border border-rose-100 print-shadow-none flex items-center gap-4">
+                    <div class="w-12 h-12 rounded-xl bg-rose-100 text-rose-700 flex items-center justify-center text-2xl">✍️</div>
+                    <div>
+                        <div class="text-2xl font-black text-rose-800">44 組</div>
+                        <div class="text-xs text-slate-500 font-medium">高頻易混淆錯別字</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 應試與學習貼士 -->
+            <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 print-shadow-none">
+                <h2 class="text-lg font-bold text-eduDark mb-4 flex items-center gap-2 border-b pb-2">
+                    <span class="w-1.5 h-6 bg-eduMain rounded-full"></span>
+                    小四中文學習與應試核心貼士
+                </h2>
+                <div class="grid md:grid-cols-3 gap-4 text-sm leading-relaxed">
+                    <div class="bg-sky-50/70 p-4 rounded-xl border border-sky-100">
+                        <h3 class="font-bold text-eduDark mb-1.5">1. 寫作詞彙升級法</h3>
+                        <p class="text-slate-700">寫作時避免重複使用「很開心、很傷心、很靚」等空泛詞語。嘗試用神態與心理描寫詞替代，例如：以「眉開眼笑、欣喜若狂」寫開心；以「垂頭喪氣、懊悔莫及」寫失落。</p>
+                    </div>
+                    <div class="bg-emerald-50/70 p-4 rounded-xl border border-emerald-100">
+                        <h3 class="font-bold text-emerald-800 mb-1.5">2. 成語褒貶義要分清</h3>
+                        <p class="text-slate-700">選用成語前必先判斷「感情色彩」：例如形容人有把握應使用褒義的「胸有成竹」，切忌誤用貶義的「處心積慮」或「自以為是」。</p>
+                    </div>
+                    <div class="bg-purple-50/70 p-4 rounded-xl border border-purple-100">
+                        <h3 class="font-bold text-purple-800 mb-1.5">3. 修辭辨識三步訣</h3>
+                        <p class="text-slate-700">先找<strong>比喻詞</strong>（像/是）分明暗喻；若無本體只有喻體則是「借喻」；若出現人的專屬動作情緒（笑、哭、唱歌）為「擬人」；有問無答看語氣判斷「反問」或「設問」。</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 常見錯別字清單 (44組) -->
+            <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 print-shadow-none">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-4 border-b pb-2">
+                    <h2 class="text-lg font-bold text-eduDark flex items-center gap-2">
+                        <span class="w-1.5 h-6 bg-rose-500 rounded-full"></span>
+                        小四高頻易混淆錯別字清單（44 組）
+                    </h2>
+                    <span class="text-xs text-slate-500">點擊右上角「溫習遮罩」可遮蓋正確寫法自我檢測</span>
+                </div>
+                <div id="typoGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 print-grid-2">
+                    <!-- JS 動態生成 -->
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. 核心分類詞彙庫 (12 大類別) -->
+        <section id="section-vocab" class="tab-section hidden space-y-6">
+            <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200 print-shadow-none flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div>
+                    <h2 class="text-xl font-bold text-eduDark">核心分類詞彙庫（12 大類別）</h2>
+                    <p class="text-sm text-slate-500">涵蓋閱讀理解高頻詞與寫作描寫詞彙，共 450+ 詞彙與對照組</p>
+                </div>
+                <div class="no-print flex flex-wrap gap-1.5" id="vocabQuickNav">
+                    <!-- 分類快速按鈕由 JS 生成 -->
+                </div>
+            </div>
+            <div id="vocabContainer" class="space-y-5">
+                <!-- 12 大類別卡片由 JS 動態渲染 -->
+            </div>
+        </section>
+
+        <!-- 3. 必學成語大全 (108 個) -->
+        <section id="section-idioms" class="tab-section hidden space-y-5">
+            <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200 print-shadow-none flex flex-col md:flex-row md:items-center justify-between gap-4">
+                <div>
+                    <h2 class="text-xl font-bold text-eduDark">小四必學核心成語大全（108 個）</h2>
+                    <p class="text-sm text-slate-500">點擊「溫習遮罩」後，點擊灰塊可逐一顯示釋義，方便默書與溫習</p>
+                </div>
+                <!-- 感情色彩篩選器 -->
+                <div class="no-print flex flex-wrap items-center gap-2" id="idiomFilterBtns">
+                    <span class="text-xs font-bold text-slate-500 mr-1">感情色彩：</span>
+                    <button data-tone="全部" class="idiom-filter-btn px-3 py-1 rounded-full text-xs font-bold bg-eduDark text-white shadow-sm">全部 (108)</button>
+                    <button data-tone="褒義" class="idiom-filter-btn px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800 hover:bg-emerald-200">褒義</button>
+                    <button data-tone="貶義" class="idiom-filter-btn px-3 py-1 rounded-full text-xs font-bold bg-rose-100 text-rose-800 hover:bg-rose-200">貶義</button>
+                    <button data-tone="中性" class="idiom-filter-btn px-3 py-1 rounded-full text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200">中性</button>
+                </div>
+            </div>
+            <div id="idiomsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 print-grid-2">
+                <!-- 成語卡片由 JS 動態渲染 -->
+            </div>
+        </section>
+
+        <!-- 4. 修辭手法全攻略 (24 種) -->
+        <section id="section-rhetoric" class="tab-section hidden space-y-5">
+            <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200 print-shadow-none">
+                <h2 class="text-xl font-bold text-eduDark">小四必學及進階修辭手法全攻略（24 種）</h2>
+                <p class="text-sm text-slate-500 mt-1">完整列出定義、辨識關鍵詞、經典例句及常見易錯提醒，助你輕鬆攻克閱讀理解與改寫句子題</p>
+            </div>
+            <div id="rhetoricGrid" class="grid grid-cols-1 lg:grid-cols-2 gap-4 print-grid-2">
+                <!-- 修辭卡片由 JS 動態渲染 -->
+            </div>
+        </section>
+
+        <!-- 5. 互動小測驗 (10 題隨機選擇題) -->
+        <section id="section-quiz" class="tab-section hidden">
+            <div class="max-w-3xl mx-auto bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-slate-200">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b pb-4 mb-6">
+                    <div>
+                        <h2 class="text-xl font-bold text-eduDark">小四中文互動小測驗（10 題）</h2>
+                        <p class="text-sm text-slate-500">隨機抽選成語填空、修辭辨識及錯別字判斷題目</p>
+                    </div>
+                    <button onclick="initQuiz()" class="px-4 py-2 rounded-xl bg-eduMain hover:bg-eduDark text-white text-sm font-bold transition shadow">
+                        🔄 重新出題
+                    </button>
+                </div>
+
+                <!-- 測驗進度與得分 -->
+                <div id="quizResultBox" class="hidden mb-6 p-5 rounded-2xl bg-sky-50 border-2 border-eduMain text-center">
+                    <div class="text-sm text-eduMain font-bold mb-1">測驗完成！你的總成績</div>
+                    <div class="text-4xl font-black text-eduDark my-1"><span id="quizScore">0</span> / 100 分</div>
+                    <p id="quizFeedback" class="text-sm text-slate-700 mt-2 font-medium"></p>
+                </div>
+
+                <div id="quizContainer" class="space-y-6">
+                    <!-- 題目由 JS 動態生成 -->
+                </div>
+
+                <div class="mt-8 pt-4 border-t text-center">
+                    <button id="submitQuizBtn" onclick="gradeQuiz()"
+                        class="px-8 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-base shadow-md transition">
+                        ✅ 提交答案並計算總分
+                    </button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- 頁尾 -->
+    <footer class="no-print bg-white border-t border-slate-200 py-5 mt-8 text-center text-xs text-slate-500">
+        <p>全港小學四年級中文科互動學習手冊（加強版）｜適合家長伴讀、學生溫習及列印備課</p>
+    </footer>
+
+    <!-- 完整資料與互動邏輯 -->
+    <script>
+        // ==========================================
+        // 2. 常見錯別字清單（44 組）
+        // ==========================================
+        const typoData = [
+            { wrong: '迫不急待', right: '迫不及待', tip: '「及」是來得及的意思，不是「急」。' },
+            { wrong: '一絲不狗', right: '一絲不苟', tip: '「苟」是草率、馬虎，與動物無關。' },
+            { wrong: '半途而費', right: '半途而廢', tip: '「廢」是停止、荒廢，不是浪「費」。' },
+            { wrong: '亡羊補勞', right: '亡羊補牢', tip: '「牢」指羊圈，不是「勞」動。' },
+            { wrong: '專心至志', right: '專心致志', tip: '「致」是集中、達到。' },
+            { wrong: '再接再勵', right: '再接再厲', tip: '「厲」是磨礪，不是鼓「勵」。' },
+            { wrong: '走頭無路', right: '走投無路', tip: '「投」是投奔、前往。' },
+            { wrong: '默默無文', right: '默默無聞', tip: '「聞」指有名聲、被人知道。' },
+            { wrong: '換然一新', right: '煥然一新', tip: '「煥」是光彩鮮明，火字部。' },
+            { wrong: '拔苗座長', right: '拔苗助長', tip: '「助」是幫助。' },
+            { wrong: '金壁輝煌', right: '金碧輝煌', tip: '「碧」指青綠色的玉石。' },
+            { wrong: '無精打彩', right: '無精打采', tip: '「采」是神采、精神。' },
+            { wrong: '興高彩烈', right: '興高采烈', tip: '「采」指神色、神采。' },
+            { wrong: '甘敗下風', right: '甘拜下風', tip: '注意是「拜」（認輸），不是「敗」。' },
+            { wrong: '畫龍點精', right: '畫龍點睛', tip: '「睛」是眼睛，目字部。' },
+            { wrong: '守豬待兔', right: '守株待兔', tip: '「株」是樹樁，木字部。' },
+            { wrong: '自相矛頓', right: '自相矛盾', tip: '「盾」是盾牌，不是「頓」。' },
+            { wrong: '胸有成足', right: '胸有成竹', tip: '典故來自畫竹子，是「竹」。' },
+            { wrong: '聚精會晨', right: '聚精會神', tip: '「神」指精神、注意力。' },
+            { wrong: '水落石初', right: '水落石出', tip: '「出」是顯露出來。' },
+            { wrong: '一舉兩德', right: '一舉兩得', tip: '「得」是得到好處。' },
+            { wrong: '豁然開郎', right: '豁然開朗', tip: '「朗」是開闊明亮，不是「郎」。' },
+            { wrong: '刻舟求見', right: '刻舟求劍', tip: '「劍」是刀劍，不是看「見」。' },
+            { wrong: '濫芋充數', right: '濫竽充數', tip: '「竽」是一種樂器，竹字頭。' },
+            { wrong: '川流不惜', right: '川流不息', tip: '「息」是停止，不是愛「惜」。' },
+            { wrong: '千辛萬苦', right: '千辛萬苦', tip: '注意「辛」比「幸」少一橫。' },
+            { wrong: '名符其實', right: '名副其實', tip: '「副」是相符、相稱，不是「符」。' },
+            { wrong: '不計其數', right: '不計其數', tip: '是「計」（計算），不是「記」。' },
+            { wrong: '穿流不息', right: '川流不息', tip: '「川」指河流，像河水一樣流動。' },
+            { wrong: '走馬觀化', right: '走馬觀花', tip: '「花」是花朵，形容粗略觀看。' },
+            { wrong: '震耳欲龍', right: '震耳欲聾', tip: '「聾」指耳朵聽不見。' },
+            { wrong: '鴉雀無聲', right: '鴉雀無聲', tip: '「鴉」是烏鴉，鳥字旁。' },
+            { wrong: '一暴十寒', right: '一曝十寒', tip: '「曝」是曬太陽，日字旁。' },
+            { wrong: '按部就班', right: '按部就班', tip: '是「部」（步驟），不是「步」。' },
+            { wrong: '默守成規', right: '墨守成規', tip: '典故來自墨子，是「墨」。' },
+            { wrong: '變本加利', right: '變本加厲', tip: '「厲」是更加、嚴重。' },
+            { wrong: '直接了當', right: '直截了當', tip: '「截」是乾脆、利落。' },
+            { wrong: '懸樑刺股', right: '懸梁刺股', tip: '是屋「梁」，木字底，不是「樑」。' },
+            { wrong: '眼花瞭亂', right: '眼花繚亂', tip: '「繚」是纏繞、紛亂，糸字旁。' },
+            { wrong: '相輔相承', right: '相輔相成', tip: '「成」是成功、配合完成。' },
+            { wrong: '不遺余力', right: '不遺餘力', tip: '「餘」是剩餘，食字旁。' },
+            { wrong: '莫明其妙', right: '莫名其妙', tip: '「名」是說出，指說不出其中的奧妙。' },
+            { wrong: '甘之如飴', right: '甘之如飴', tip: '「飴」是麥芽糖，食字旁。' },
+            { wrong: '出類拔翠', right: '出類拔萃', tip: '「萃」是草叢聚集，草字頭。' }
+        ];
+
+        // ==========================================
+        // 3. 核心分類詞彙庫（12 大類別，450+ 詞彙）
+        // ==========================================
+        const vocabData = [
+            {
+                id: 'appearance',
+                title: '一、外貌與神態描寫',
+                color: 'bg-sky-50 border-sky-200',
+                badge: 'bg-eduMain text-white',
+                words: ['慈祥', '和藹可親', '炯炯有神', '眉開眼笑', '垂頭喪氣', '目瞪口呆', '愁眉苦臉', '神采飛揚', '彬彬有禮', '衣冠楚楚', '氣喘吁吁', '滿面春風', '容光煥發', '面紅耳赤', '鶴髮童顏', '瘦骨嶙峋', '虎頭虎腦', '嬌小玲瓏', '眉清目秀', '啞口無言', '張皇失措', '淡定自若', '嬉皮笑臉', '笑容可掬', '興高采烈', '無精打采', '趾高氣揚', '垂頭喪氣', '呆若木雞', '眉頭緊鎖', '氣沖沖', '笑瞇瞇', '怯生生', '威風凜凜', '楚楚動人', '衣衫襤褸', '白髮蒼蒼', '烏黑亮麗', '圓滾滾', '胖乎乎', '英俊瀟灑', '溫文爾雅', '虎視眈眈', '炯炯發光']
+            },
+            {
+                id: 'emotion',
+                title: '二、心理與情緒變化',
+                color: 'bg-emerald-50 border-emerald-200',
+                badge: 'bg-emerald-600 text-white',
+                words: ['忐忑不安', '心急如焚', '欣喜若狂', '懊悔莫及', '慚愧', '委屈', '猶豫不決', '佩服', '羨慕', '擔憂', '驚慌失措', '鬆一口氣', '百感交集', '心花怒放', '悶悶不樂', '恍然大悟', '如釋重負', '心灰意冷', '提心吊膽', '勃然大怒', '愧疚', '欣慰', '驚喜交加', '心滿意足', '感激涕零', '迫不及待', '手足無措', '膽戰心驚', '心曠神怡', '痛心疾首', '悔不當初', '怒火中燒', '喜出望外', '心慌意亂', '鬱鬱寡歡', '雀躍不已', '感動萬分', '惴惴不安', '滿腔熱血', '依依不捨', '心驚肉跳', '若有所思', '滿懷希望', '失落']
+            },
+            {
+                id: 'action',
+                title: '三、動作與行為表現',
+                color: 'bg-indigo-50 border-indigo-200',
+                badge: 'bg-indigo-600 text-white',
+                words: ['徘徊', '凝視', '撫摸', '掙扎', '躊躇', '叮囑', '勉勵', '責備', '讚歎', '炫耀', '躲避', '攙扶', '奔波', '探索', '模仿', '堅持不懈', '穿梭', '攀登', '俯衝', '聆聽', '端詳', '喃喃自語', '左顧右盼', '手舞足蹈', '躍躍欲試', '東張西望', '連滾帶爬', '小心翼翼', '大步流星', '躡手躡腳', '健步如飛', '揮汗如雨', '聚精會神', '奮筆疾書', '傾耳細聽', '昂首闊步', '低頭沉思', '捧腹大笑', '嚎啕大哭', '輕手輕腳', '慌慌張張', '急匆匆', '慢條斯理', '狼吞虎嚥']
+            },
+            {
+                id: 'character',
+                title: '四、品格與處事態度',
+                color: 'bg-amber-50 border-amber-200',
+                badge: 'bg-amber-600 text-white',
+                words: ['謙虛', '誠懇', '寬容', '勇敢', '頑強', '勤奮', '節儉', '傲慢', '自私', '魯莽', '敷衍', '負責任', '樂於助人', '尊師重道', '明辨是非', '一絲不苟', '持之以恆', '拾金不昧', '見義勇為', '光明磊落', '斤斤計較', '半途而廢', '孝順', '誠實', '慷慨', '大度', '正直', '善良', '堅韌', '踏實', '積極', '謹慎', '冷漠', '吝嗇', '驕傲', '虛偽', '粗心', '固執', '懶惰', '貪心', '克己復禮', '捨己為人', '問心無愧', '精益求精']
+            },
+            {
+                id: 'nature',
+                title: '五、景物與自然環境',
+                color: 'bg-teal-50 border-teal-200',
+                badge: 'bg-teal-600 text-white',
+                words: ['蜿蜒', '茂密', '鬱鬱蔥蔥', '波光粼粼', '清澈見底', '一望無際', '晴空萬里', '烏雲密佈', '傾盆大雨', '微風輕拂', '芬芳撲鼻', '層巒疊翠', '鳥語花香', '姹紫嫣紅', '皎潔', '朦朧', '連綿起伏', '繁星點點', '萬籟俱寂', '烈日當空', '寒風刺骨', '朝氣蓬勃', '生機勃勃', '碧波蕩漾', '山明水秀', '雲霧繚繞', '電閃雷鳴', '和風細雨', '大雪紛飛', '冰天雪地', '綠草如茵', '百花齊放', '瓜果飄香', '夕陽西下', '霞光萬道', '碧空如洗', '群山環抱', '驚濤駭浪', '風平浪靜', '春暖花開', '秋高氣爽', '烈日炎炎', '秋風送爽', '春回大地']
+            },
+            {
+                id: 'sound',
+                title: '六、聲音與觸覺描寫（疊詞／擬聲）',
+                color: 'bg-cyan-50 border-cyan-200',
+                badge: 'bg-cyan-700 text-white',
+                words: ['淅淅瀝瀝', '嘩啦嘩啦', '叮叮咚咚', '轟隆轟隆', '窸窸窣窣', '唧唧喳喳', '嗡嗡', '清脆', '沙啞', '震耳欲聾', '鴉雀無聲', '軟綿綿', '滑溜溜', '涼颼颼', '暖洋洋', '濕漉漉', '乾巴巴', '沉甸甸', '毛茸茸', '冷冰冰', '熱騰騰', '刺痛', '呼呼', '嗒嗒', '咚咚', '嚓嚓', '嘎吱', '咕嚕咕嚕', '嗚嗚', '鏗鏘有力', '餘音繞梁', '響徹雲霄', '悅耳動聽', '悄無聲息', '靜悄悄', '鬧哄哄', '粗糙', '光滑', '堅硬', '柔軟', '黏糊糊', '硬邦邦', '輕飄飄', '燙手']
+            },
+            {
+                id: 'school',
+                title: '七、校園與日常生活',
+                color: 'bg-blue-50 border-blue-200',
+                badge: 'bg-blue-700 text-white',
+                words: ['秩序井然', '聚精會神', '鴉雀無聲', '討論熱烈', '合作無間', '分工明確', '整潔', '寬敞', '明亮', '喧嘩', '疲憊', '充實', '難忘', '精彩', '激烈', '融洽', '井井有條', '琳瑯滿目', '人山人海', '川流不息', '熱鬧非凡', '溫馨', '書聲琅琅', '同舟共濟', '互幫互助', '爭先恐後', '專心聽講', '踴躍發言', '勤學好問', '刻苦鑽研', '整齊劃一', '一塵不染', '熙熙攘攘', '車水馬龍', '門庭若市', '五彩繽紛', '應有盡有', '別開生面', '趣味盎然', '受益匪淺', '滿載而歸', '流連忘返']
+            },
+            {
+                id: 'connectors',
+                title: '八、常用連接詞與關聯詞',
+                color: 'bg-purple-50 border-purple-200',
+                badge: 'bg-purple-700 text-white',
+                words: ['起初', '隨後', '頓時', '忽然', '竟然', '果然', '依然', '幸虧', '既然……就……', '不僅……而且……', '無論……都……', '雖然……但是……', '寧可……也不……', '只要……就……', '只有……才……', '即使……也……', '與其……不如……', '之所以……是因為……', '一邊……一邊……', '不但……還……', '不是……而是……', '因為……所以……', '如果……就……', '哪怕……也……', '儘管……還是……', '既……又……', '要麼……要麼……', '與其……倒不如……', '一……就……', '先……再……最後……', '一方面……另一方面……', '與此同時', '總而言之', '換言之', '因此', '然而', '否則', '況且', '甚至', '於是']
+            },
+            {
+                id: 'synonyms',
+                title: '九、高頻近義詞對照',
+                color: 'bg-rose-50 border-rose-200',
+                badge: 'bg-rose-600 text-white',
+                words: ['讚賞－稱讚', '驚訝－驚奇', '擔憂－憂慮', '勉勵－鼓勵', '懇求－請求', '茂密－繁茂', '清澈－澄澈', '寬闊－開闊', '匆忙－急忙', '仔細－細心', '頑強－堅強', '驕傲－自滿', '誠實－老實', '寧靜－安靜', '歡樂－喜悅', '失望－灰心', '著名－聞名', '珍貴－寶貴', '立刻－馬上', '彷彿－好像', '竟然－居然', '溫和－慈祥', '清楚－清晰', '美麗－秀麗', '快樂－愉悅', '傷心－悲傷', '勇敢－無畏', '勤奮－刻苦', '節儉－節約', '寬容－包容', '感謝－感激', '討厭－厭惡', '巨大－龐大', '微小－細小', '明亮－光亮', '溫暖－暖和', '涼爽－清涼', '疲倦－疲憊', '保護－愛護', '幫助－協助']
+            },
+            {
+                id: 'antonyms',
+                title: '十、高頻反義詞對照',
+                color: 'bg-slate-100 border-slate-300',
+                badge: 'bg-slate-700 text-white',
+                words: ['謙虛－傲慢', '勤奮－懶惰', '節儉－浪費', '勇敢－膽怯', '寬容－苛刻', '誠懇－虛偽', '團結－分裂', '整潔－凌亂', '吵鬧－寧靜', '詳細－簡略', '清醒－糊塗', '迅速－緩慢', '危險－安全', '熟悉－陌生', '複雜－簡單', '平坦－崎嶇', '茂密－稀疏', '清澈－渾濁', '悲傷－喜悅', '失敗－成功', '獲得－失去', '堅硬－柔軟', '光明－黑暗', '寒冷－炎熱', '乾燥－潮濕', '光滑－粗糙', '寬敞－狹窄', '筆直－彎曲', '濃密－稀薄', '強烈－微弱', '清楚－模糊', '肯定－否定', '讚揚－批評', '保護－破壞', '開始－結束', '前進－後退', '上升－下降', '增加－減少', '富裕－貧窮', '和平－戰爭']
+            },
+            {
+                id: 'time_qty',
+                title: '十一、形容時間與數量詞',
+                color: 'bg-orange-50 border-orange-200',
+                badge: 'bg-orange-600 text-white',
+                words: ['轉瞬即逝', '一眨眼', '彈指間', '度日如年', '光陰似箭', '日月如梭', '爭分奪秒', '分秒必爭', '夜以繼日', '日復一日', '年復一年', '持之以恆', '長年累月', '迫在眉睫', '千鈞一髮', '刻不容緩', '數不勝數', '成千上萬', '不計其數', '屈指可數', '寥寥無幾', '微不足道', '應接不暇', '比比皆是', '琳瑯滿目', '堆積如山', '鋪天蓋地', '浩如煙海', '一應俱全', '包羅萬象']
+            },
+            {
+                id: 'idiom_phrases',
+                title: '十二、四字寫作形容短語',
+                color: 'bg-lime-50 border-lime-200',
+                badge: 'bg-lime-700 text-white',
+                words: ['五顏六色', '萬紫千紅', '奇形怪狀', '形態各異', '栩栩如生', '活靈活現', '引人注目', '賞心悅目', '美不勝收', '世外桃源', '得天獨厚', '別具一格', '獨一無二', '舉世聞名', '膾炙人口', '扣人心弦', '感人肺腑', '發人深省', '耐人尋味', '深入淺出', '通俗易懂', '一目了然', '井井有條', '有條不紊', '面面俱到', '盡善盡美', '一帆風順', '心想事成', '大展宏圖', '前程似錦']
+            }
+        ];
+
+        // ==========================================
+        // 4. 必學成語大全（108 個，含感情色彩）
+        // ==========================================
+        const idiomsData = [
+            { idiom: '半途而廢', tone: '貶義', meaning: '做事半途停止，不能堅持到底。', example: '學習書法要持之以恆，千萬不能半途而廢。' },
+            { idiom: '持之以恆', tone: '褒義', meaning: '長久堅持下去，毫不鬆懈。', example: '只要你持之以恆地練習，英文一定會進步。' },
+            { idiom: '水落石出', tone: '中性', meaning: '比喻事情的真相終於完全顯露出來。', example: '經過老師詳細調查，這件事終於水落石出。' },
+            { idiom: '守株待兔', tone: '貶義', meaning: '比喻妄想不勞而獲，或死守狹隘經驗。', example: '我們要努力讀書，不能像守株待兔般只等好運降臨。' },
+            { idiom: '畫蛇添足', tone: '貶義', meaning: '比喻做了多餘的事，反而弄巧成拙。', example: '這篇文章已經很流暢，再加這段話反而是畫蛇添足。' },
+            { idiom: '亡羊補牢', tone: '褒義', meaning: '比喻出了問題後及時補救，防止繼續損失。', example: '雖然這次測驗退步了，但現在開始溫習還不算晚，正是亡羊補牢。' },
+            { idiom: '對牛彈琴', tone: '貶義', meaning: '比喻對不懂道理的人講道理，白費口舌。', example: '跟一個不講理的人解釋，簡直是對牛彈琴。' },
+            { idiom: '掩耳盜鈴', tone: '貶義', meaning: '比喻自己欺騙自己，以為別人不知道。', example: '作弊卻以為老師沒看見，簡直是掩耳盜鈴。' },
+            { idiom: '自相矛盾', tone: '貶義', meaning: '比喻言語或行為前後互相抵觸。', example: '你剛才說沒來過，現在又說見過他，真是自相矛盾。' },
+            { idiom: '畫龍點睛', tone: '褒義', meaning: '比喻寫文章或說話時在關鍵處加一句精闢的話。', example: '結尾這句名言為整篇文章起到了畫龍點睛的作用。' },
+            { idiom: '井底之蛙', tone: '貶義', meaning: '比喻見識短淺、眼界狹窄的人。', example: '我們要多閱讀課外書，以免變成井底之蛙。' },
+            { idiom: '胸有成竹', tone: '褒義', meaning: '比喻做事之前已經有周詳的計畫和把握。', example: '他早已準備充足，踏上比賽場時顯得胸有成竹。' },
+            { idiom: '專心致志', tone: '褒義', meaning: '把心思完全集中在同一件事上。', example: '上課時我們要專心致志，才能吸收老師所教的知識。' },
+            { idiom: '雪中送炭', tone: '褒義', meaning: '比喻在別人急需幫助的時候給予及時援助。', example: '正當他為醫藥費發愁時，鄰居的捐款簡直是雪中送炭。' },
+            { idiom: '錦上添花', tone: '褒義', meaning: '比喻好上加好，美上添美。', example: '她奪得冠軍已經很出色，現在又破了紀錄，真是錦上添花。' },
+            { idiom: '拔苗助長', tone: '貶義', meaning: '比喻違反事物發展規律，急於求成反而壞事。', example: '強迫幼童通宵背書，只會像拔苗助長一樣適得其反。' },
+            { idiom: '一舉兩得', tone: '褒義', meaning: '做一件事同時得到兩方面的好處。', example: '步行上學既省錢又能鍛鍊身體，真是一舉兩得。' },
+            { idiom: '異口同聲', tone: '中性', meaning: '大家說的話完全一樣，表示意見一致。', example: '聽到要去郊遊，全班同學異口同聲地歡呼起來。' },
+            { idiom: '迫不及待', tone: '中性', meaning: '急迫得不能再等待。', example: '暑假一到，我便迫不及待地打開新買的故事書。' },
+            { idiom: '聚精會神', tone: '褒義', meaning: '集中全部精神和注意力。', example: '小妹妹正聚精會神地拼砌模型，連媽媽叫她也沒聽見。' },
+            { idiom: '恍然大悟', tone: '中性', meaning: '忽然徹底明白過來。', example: '經老師一提醒，我才恍然大悟，原來自己看錯了題目。' },
+            { idiom: '啞口無言', tone: '中性', meaning: '理屈詞窮或驚訝得說不出話來。', example: '面對鐵一般的證據，他羞愧得啞口無言。' },
+            { idiom: '一絲不苟', tone: '褒義', meaning: '形容做事十分認真細緻，一點也不馬虎。', example: '爸爸對待每一份設計圖紙都一絲不苟。' },
+            { idiom: '千辛萬苦', tone: '中性', meaning: '形容經歷了無數的艱難和困苦。', example: '登山隊經歷千辛萬苦，終於成功登上山頂。' },
+            { idiom: '鴉雀無聲', tone: '中性', meaning: '形容非常安靜，一點聲音也沒有。', example: '考試開始後，整個禮堂鴉雀無聲。' },
+            { idiom: '眉開眼笑', tone: '褒義', meaning: '眉頭舒展，眼含笑意。形容非常高興。', example: '聽到比賽獲獎的消息，妹妹頓時眉開眼笑。' },
+            { idiom: '垂頭喪氣', tone: '貶義', meaning: '低著頭，喪失神氣。形容失望或沮喪的樣子。', example: '輸掉球賽後，隊員們都垂頭喪氣地走回休息室。' },
+            { idiom: '目瞪口呆', tone: '中性', meaning: '形容因驚訝或害怕而發愣的樣子。', example: '魔術師把白鴿變不見了，觀眾們看得目瞪口呆。' },
+            { idiom: '喜出望外', tone: '褒義', meaning: '遇到意想不到的喜事而特別高興。', example: '爸爸突然提前回家陪我過生日，讓我喜出望外。' },
+            { idiom: '驚慌失措', tone: '貶義', meaning: '驚恐慌張，不知如何應對。', example: '發生火警時要保持冷靜，千萬不要驚慌失措。' },
+            { idiom: '猶豫不決', tone: '貶義', meaning: '拿不定主意，遲疑不決。', example: '面對兩條選擇，他猶豫不決，錯過了報名的時間。' },
+            { idiom: '百感交集', tone: '中性', meaning: '各種情感同時湧上心頭。', example: '小學畢業典禮上，同學們都百感交集，捨不得離開母校。' },
+            { idiom: '欣喜若狂', tone: '褒義', meaning: '高興得幾乎要發狂。形容極度興奮。', example: '看見自己心儀的禮物，他欣喜若狂地跳了起來。' },
+            { idiom: '心急如焚', tone: '中性', meaning: '心裏急得像火燒一樣。形容非常焦急。', example: '小狗走失了，姐姐找遍整條街，心急如焚。' },
+            { idiom: '拾金不昧', tone: '褒義', meaning: '撿到錢財而不據為己有。形容品德高尚。', example: '陳同學將撿到的錢包交給老師，這種拾金不昧的精神值得讚揚。' },
+            { idiom: '見義勇為', tone: '褒義', meaning: '看到合乎正義的事，就勇敢地去做。', example: '他見義勇為，挺身而出幫助受欺負的小朋友。' },
+            { idiom: '樂於助人', tone: '褒義', meaning: '很樂意幫助別人。', example: '她是一位樂於助人的班長，經常協助同學解決難題。' },
+            { idiom: '尊師重道', tone: '褒義', meaning: '尊敬老師，重視道德與學問。', example: '尊師重道是中華民族的傳統美德。' },
+            { idiom: '勤能補拙', tone: '褒義', meaning: '勤奮努力可以彌補天資的不足。', example: '只要你明白勤能補拙的道理，多加練習就一定會進步。' },
+            { idiom: '一曝十寒', tone: '貶義', meaning: '比喻學習或做事沒有恆心，時冷時熱。', example: '溫習功課不能一曝十寒，應該每天定時複習。' },
+            { idiom: '愚公移山', tone: '褒義', meaning: '比喻只要有毅力，堅持不懈，任何困難都能克服。', example: '我們應學習愚公移山的精神，不怕困難，勇敢前進。' },
+            { idiom: '刻舟求劍', tone: '貶義', meaning: '比喻拘泥固執，不懂得隨情況變化而變通。', example: '世界不斷進步，我們不能像刻舟求劍那樣墨守成規。' },
+            { idiom: '杯弓蛇影', tone: '貶義', meaning: '比喻疑神疑鬼，自相驚擾。', example: '那只是窗外的樹影，你不必杯弓蛇影，自己嚇自己。' },
+            { idiom: '盲人摸象', tone: '貶義', meaning: '比喻看問題片面，只見局部不見整體。', example: '了解事情要全面，不能像盲人摸象一樣只憑一知半解下定論。' },
+            { idiom: '朝三暮四', tone: '貶義', meaning: '比喻反覆無常，或用手段欺騙人。', example: '做事要有定性，不要朝三暮四，今天想學琴明天想畫畫。' },
+            { idiom: '東施效顰', tone: '貶義', meaning: '比喻盲目模仿別人，結果適得其反。', example: '每個人的優點不同，不應盲目跟風，否則只會東施效顰。' },
+            { idiom: '濫竽充數', tone: '貶義', meaning: '比喻沒有真才實學的人混在行家裏充數，或以次充好。', example: '我們要憑真本事取得好成績，絕不能濫竽充數。' },
+            { idiom: '塞翁失馬', tone: '中性', meaning: '比喻一時的損失可能變成好事，禍福可以互相轉化。', example: '雖然錯過了這班車，但卻避開了塞車，真是塞翁失馬，焉知非福。' },
+            { idiom: '再接再厲', tone: '褒義', meaning: '比喻繼續努力，堅持不懈。', example: '老師鼓勵我們這次考得好，下次要再接再厲。' },
+            { idiom: '豁然開朗', tone: '褒義', meaning: '形容由狹窄幽暗突然變得開闊明亮，也比喻一下子明白道理。', example: '走過幽暗的山洞，眼前一片翠綠草原，令人豁然開朗。' },
+            { idiom: '琳瑯滿目', tone: '褒義', meaning: '形容各種美好的東西很多，滿眼都是。', example: '書店裏的新書琳瑯滿目，讓我不知道該選哪一本好。' },
+            { idiom: '川流不息', tone: '中性', meaning: '形容行人、車馬等像流水一樣連續不斷。', example: '尖沙咀的馬路上，車輛川流不息，非常熱鬧。' },
+            { idiom: '人山人海', tone: '中性', meaning: '形容聚集的人非常多，像山和海一樣。', example: '年宵市場裏人山人海，到處都洋溢著節日氣氛。' },
+            { idiom: '鳥語花香', tone: '褒義', meaning: '形容春天景色美好，鳥兒啼叫，花兒飄香。', example: '春天的郊野公園鳥語花香，是野餐的好去處。' },
+            { idiom: '精益求精', tone: '褒義', meaning: '已經很好了，還要求更加美好。', example: '工匠對這件藝術品精益求精，反覆打磨了很久。' },
+            { idiom: '臥薪嘗膽', tone: '褒義', meaning: '形容人刻苦自勵，發奮圖強。', example: '他記住失敗的教訓，臥薪嘗膽，終於贏得比賽。' },
+            { idiom: '水滴石穿', tone: '褒義', meaning: '比喻只要有恆心，不斷努力，事情一定能成功。', example: '背誦英語單字要靠水滴石穿的工夫，每天堅持一點。' },
+            { idiom: '破釜沉舟', tone: '褒義', meaning: '比喻下定決心，不顧一切地幹到底。', example: '面對強大的對手，隊員們抱著破釜沉舟的決心全力以赴。' },
+            { idiom: '負荊請罪', tone: '褒義', meaning: '表示主動向對方承認錯誤，請求賠罪。', example: '知道自己誤會了好朋友後，他立即主動去負荊請罪。' },
+            { idiom: '一箭雙鵰', tone: '褒義', meaning: '比喻做一件事達到兩個目的（同一舉兩得）。', example: '參加夏令營既能學英文又能交新朋友，真是一箭雙鵰。' },
+            { idiom: '狐假虎威', tone: '貶義', meaning: '比喻倚仗別人的勢力來欺壓人。', example: '他自己沒本事，只會狐假虎威，到處嚇唬低年級同學。' },
+            { idiom: '坐井觀天', tone: '貶義', meaning: '比喻眼界狹小，所見有限。', example: '我們不應該坐井觀天，而要多去看看外面的世界。' },
+            { idiom: '畫餅充饑', tone: '貶義', meaning: '比喻用空想來安慰自己，無法解決實際問題。', example: '不去實際行動而只靠空想，簡直是畫餅充饑。' },
+            { idiom: '緣木求魚', tone: '貶義', meaning: '比喻方向或方法不對，不可能達到目的。', example: '不努力溫習卻想考取第一名，無異於緣木求魚。' },
+            { idiom: '葉公好龍', tone: '貶義', meaning: '比喻口頭上說愛好某事物，實際上並非真愛。', example: '他總說喜歡游泳，卻從不下水，真是葉公好龍。' },
+            { idiom: '鄭人買履', tone: '貶義', meaning: '比喻只信教條，不顧實際情況的愚蠢行為。', example: '我們要學會靈活變通，不要像鄭人買履一樣死板。' },
+            { idiom: '南轅北轍', tone: '貶義', meaning: '比喻行動與目的正好相反。', example: '你想去香港島卻搭上往新界的車，真是南轅北轍。' },
+            { idiom: '買櫝還珠', tone: '貶義', meaning: '比喻沒有眼力，取捨不當，只重外表不重實質。', example: '買書只看精美封面而不看內容，簡直是買櫝還珠。' },
+            { idiom: '杞人憂天', tone: '貶義', meaning: '比喻為不必要或毫無根據的事情而憂慮。', example: '天氣預報說今天晴朗，你不必杞人憂天擔心下雨。' },
+            { idiom: '聞雞起舞', tone: '褒義', meaning: '比喻有志氣的人及時奮發努力。', example: '他每天天未亮就起來練習跑步，真有聞雞起舞的精神。' },
+            { idiom: '鑿壁偷光', tone: '褒義', meaning: '形容家貧而仍刻苦讀書。', example: '古人鑿壁偷光的勤學精神，值得我們學習。' },
+            { idiom: '囊螢映雪', tone: '褒義', meaning: '形容在艱苦環境下仍堅持勤奮讀書。', example: '他像古人囊螢映雪一樣，再累也不忘溫習功課。' },
+            { idiom: '手不釋卷', tone: '褒義', meaning: '手裏總是拿著書，形容勤奮好學。', example: '哥哥非常喜歡閱讀，無論在家還是在車上都手不釋卷。' },
+            { idiom: '博覽群書', tone: '褒義', meaning: '廣泛閱讀各種書籍，形容知識淵博。', example: '陳老師博覽群書，無論我們問甚麼問題，他都能解答。' },
+            { idiom: '學富五車', tone: '褒義', meaning: '形容讀書多，學識淵博。', example: '這位教授學富五車，寫了許多經典著作。' },
+            { idiom: '如魚得水', tone: '褒義', meaning: '比喻得到跟自己最相投的人或最合適的環境。', example: '他非常喜歡畫畫，進入美術班後簡直如魚得水。' },
+            { idiom: '如虎添翼', tone: '褒義', meaning: '比喻強有力的人得到幫助後變得更加強大。', example: '球隊有了新教練指導，更是如虎添翼。' },
+            { idiom: '同舟共濟', tone: '褒義', meaning: '比喻團結互助，共同戰勝困難。', example: '只要大家同舟共濟，一定能度過這次難關。' },
+            { idiom: '眾志成城', tone: '褒義', meaning: '比喻大家團結一致，力量就無比強大。', example: '面對颱風來襲，全體市民眾志成城做好防災工作。' },
+            { idiom: '心照不宣', tone: '中性', meaning: '彼此心裏明白，不必用言語說出來。', example: '他們是多年好友，一個眼神就已經心照不宣。' },
+            { idiom: '默契十足', tone: '褒義', meaning: '雙方配合得非常融洽自然。', example: '這對雙打選手默契十足，最終奪得冠軍。' },
+            { idiom: '一諾千金', tone: '褒義', meaning: '許下的諾言非常寶貴，說到做到。', example: '答應了朋友的事情就要做到，這才叫一諾千金。' },
+            { idiom: '實事求是', tone: '褒義', meaning: '從實際情況出發，講求真實，不浮誇。', example: '做科學實驗必須實事求是，不能隨意猜測。' },
+            { idiom: '名副其實', tone: '褒義', meaning: '名聲或稱呼與實際完全相符。', example: '這家餐廳的點心非常美味，真是名副其實的老字號。' },
+            { idiom: '無微不至', tone: '褒義', meaning: '形容關懷、照顧得非常細心周到。', example: '媽媽對我的照顧總是無微不至。' },
+            { idiom: '和藹可親', tone: '褒義', meaning: '態度溫和，容易親近。', example: '校長總是笑咪咪的，看起來非常和藹可親。' },
+            { idiom: '平易近人', tone: '褒義', meaning: '態度謙和，容易接近。', example: '雖然他是大明星，但為人十分平易近人。' },
+            { idiom: '飲水思源', tone: '褒義', meaning: '比喻不忘本，懂得感恩。', example: '我們成功後要懂得飲水思源，感謝父母和老師的栽培。' },
+            { idiom: '投桃報李', tone: '褒義', meaning: '比喻友好往來，互相贈答回報。', example: '你送我一本書，我送你一盒茶葉，這正是投桃報李。' },
+            { idiom: '知錯能改', tone: '褒義', meaning: '知道錯了就能夠及時改正。', example: '知錯能改，善莫大焉，下次多加小心就好了。' },
+            { idiom: '胸懷寬廣', tone: '褒義', meaning: '心胸開闊，能容忍別人。', example: '他是一個胸懷寬廣的人，從不為小事斤斤計較。' },
+            { idiom: '處心積慮', tone: '貶義', meaning: '千方百計地謀算（多用於壞事）。', example: '那個騙子處心積慮想騙取老人的積蓄，結果被警察抓住了。' },
+            { idiom: '自以為是', tone: '貶義', meaning: '總以為自己是對的，不肯接受別人的意見。', example: '做人要謙虛，千萬不要自以為是。' },
+            { idiom: '趾高氣揚', tone: '貶義', meaning: '形容驕傲自滿、得意忘形的樣子。', example: '贏了一次比賽就趾高氣揚，這是不對的。' },
+            { idiom: '目中無人', tone: '貶義', meaning: '形容驕傲自大，看不起別人。', example: '他目中無人，因此身邊很少朋友。' },
+            { idiom: '得過且過', tone: '貶義', meaning: '敷衍了事，不求上進。', example: '我們要珍惜光陰，不能抱著得過且過的心態學習。' },
+            { idiom: '走馬觀花', tone: '中性', meaning: '比喻粗略地觀察事物，不深入。', example: '旅行時間太趕，我們只能走馬觀花地看了幾個景點。' },
+            { idiom: '事半功倍', tone: '褒義', meaning: '形容費力小而收效大。', example: '掌握正確的學習方法，能讓我們事半功倍。' },
+            { idiom: '事倍功半', tone: '貶義', meaning: '形容費力大而收效小。', example: '溫習時不專心，只會事倍功半，浪費時間。' },
+            { idiom: '如願以償', tone: '褒義', meaning: '願望終於實現了。', example: '經過一年努力，他終於如願以償考入心儀的中學。' },
+            { idiom: '不折不扣', tone: '中性', meaning: '完全地，一點也不打折扣。', example: '他是一個不折不扣的籃球迷，每場比賽都必看。' },
+            { idiom: '舉一反三', tone: '褒義', meaning: '從一件事類推知道許多其他事情，形容善於學習。', example: '他非常聰明，老師講一個例題，他就能舉一反三。' },
+            { idiom: '融會貫通', tone: '褒義', meaning: '把各方面的知識或道理融合貫通，徹底理解。', example: '多做練習能幫助我們將所學的知識融會貫通。' },
+            { idiom: '得心應手', tone: '褒義', meaning: '心裏怎麼想，手就能怎麼做，形容技藝純熟。', example: '練習了一個月後，他操作這台電腦已經得心應手。' },
+            { idiom: '手忙腳亂', tone: '貶義', meaning: '形容做事慌張而沒有條理。', example: '第一天學煮飯時，我弄得手忙腳亂。' },
+            { idiom: '大驚小怪', tone: '貶義', meaning: '對平常的小事過分驚訝或恐慌。', example: '只是一隻小壁虎而已，你不必大驚小怪。' },
+            { idiom: '驚天動地', tone: '中性', meaning: '形容聲勢極大或事件極為重大。', example: '雷聲轟隆隆地響起，簡直驚天動地。' },
+            { idiom: '風平浪靜', tone: '中性', meaning: '沒有風浪，比喻平靜無事。', example: '雨過天晴後，大海又恢復了風平浪靜。' }
+        ];
+
+        // ==========================================
+        // 5. 修辭手法全攻略（24 種）
+        // ==========================================
+        const rhetoricData = [
+            {
+                name: '明喻',
+                level: '必學基礎',
+                def: '用「像、好像、彷彿、猶如、如同」等比喻詞，把甲事物（本體）比作相似的乙事物（喻體）。',
+                keywords: '像、好像、彷彿、猶如、如同、宛如',
+                examples: [
+                    '平靜的湖面像一面大鏡子，清晰地倒映著藍天白雲。',
+                    '天上的白雲彷彿一朵朵軟綿綿的棉花糖。'
+                ],
+                tip: '注意：有「像」字不一定是比喻！例如「他長得像爸爸」是同類比較，不是明喻。'
+            },
+            {
+                name: '暗喻',
+                level: '必學基礎',
+                def: '用「是、成為、變成、化作」等詞，直接把甲事物說成乙事物。',
+                keywords: '是、成為、變成、化作、就是',
+                examples: [
+                    '老師是辛勤的園丁，細心灌溉著我們這些小樹苗。',
+                    '書本是人類進步的階梯。'
+                ],
+                tip: '暗喻沒有「像」字，但仍同時出現本體和喻體。'
+            },
+            {
+                name: '借喻',
+                level: '進階掌握',
+                def: '不出現本體，也不出現比喻詞，直接用喻體來代替本體。',
+                keywords: '（無比喻詞，直接以喻體出現）',
+                examples: [
+                    '天空中懸掛著一個大圓盤。（「大圓盤」借喻「月亮」）',
+                    '母親用她那雙佈滿老繭的手，為我遮風擋雨。'
+                ],
+                tip: '辨識關鍵：句子中找不到被比喻的事物（本體）。'
+            },
+            {
+                name: '擬人',
+                level: '必學基礎',
+                def: '把沒有生命的事物或動植物賦予人的動作、感情、思想或語言。',
+                keywords: '笑、哭、跳舞、唱歌、點頭、招手、害羞',
+                examples: [
+                    '春天來了，小花在微風中跳著舞，向過路的人點頭微笑。',
+                    '頑皮的雨點在窗戶上跳起了踢踏舞。'
+                ],
+                tip: '不要與比喻混淆：擬人直接寫出「人的動作或情緒」。'
+            },
+            {
+                name: '排比',
+                level: '必學基礎',
+                def: '把三個或以上結構相同或相似、意思相關的句子或短語連續排列，增強氣勢。',
+                keywords: '三個或以上相似句式（有的……有的……有的……）',
+                examples: [
+                    '公園裏的花有的紅得像火，有的粉得像霞，有的白得像雪。',
+                    '讀書能豐富我們的知識，能開闊我們的眼界，也能陶冶我們的性情。'
+                ],
+                tip: '必須有「三個或以上」結構相似的成分；只有兩個則為「對偶」或並列。'
+            },
+            {
+                name: '反問',
+                level: '必學基礎',
+                def: '明知故問，用疑問的語氣來表達確定的意思（答案已在問題之中，不需回答）。',
+                keywords: '難道……嗎？、豈不是……？、怎麼能……？',
+                examples: [
+                    '你這樣欺負弱小的同學，難道不感到羞愧嗎？',
+                    '這麼簡單的題目，我怎麼會做錯呢？'
+                ],
+                tip: '反問句語氣較強，肯定的反問表示否定意思，否定的反問表示肯定意思。'
+            },
+            {
+                name: '設問',
+                level: '必學基礎',
+                def: '先提出問題，然後自己回答，用來引起讀者注意和思考。',
+                keywords: '先問後答（自問自答）',
+                examples: [
+                    '是誰每天默默守護我們的安全？原來是辛勤的警察叔叔。',
+                    '甚麼是真正的友誼？真正的友誼是在困難時伸出援手。'
+                ],
+                tip: '設問的特徵是「有問有答」；反問是「問而不答」。'
+            },
+            {
+                name: '誇張',
+                level: '必學基礎',
+                def: '故意把事物的特徵、數量、程度說得特別大、特別小或特別多，以突出印象。',
+                keywords: '連一根針掉在地上都能聽到、流口水三千尺、一眨眼',
+                examples: [
+                    '教室裏安靜得連一根針掉在地上都能聽得清清楚楚。',
+                    '這碗麵香得讓人連舌頭都要吞下去了。'
+                ],
+                tip: '誇張須合乎情理基礎，目的在於加強表達效果。'
+            },
+            {
+                name: '疊字',
+                level: '必學基礎',
+                def: '把相同的字連續重疊使用，使語氣更生動、節奏感更強。',
+                keywords: 'AA、AABB（雪白雪白、嘩啦嘩啦）',
+                examples: [
+                    '天上飄著雪白的雲朵，溪水嘩啦嘩啦地流向遠方。',
+                    '小貓咪的毛軟綿綿的，非常可愛。'
+                ],
+                tip: '疊字能增加文章的音樂感與畫面感。'
+            },
+            {
+                name: '反覆',
+                level: '必學基礎',
+                def: '為了強調某種意思或感情，故意重複使用相同的詞語或句子。',
+                keywords: '重複出現相同的詞語或句子',
+                examples: [
+                    '快點！快點！火車就要開了，我們不能再遲到了。',
+                    '謝謝你，謝謝你，你真是我的好朋友！'
+                ],
+                tip: '注意與「排比」分別：反覆是字詞完全重複；排比是結構相似但內容不同。'
+            },
+            {
+                name: '對比',
+                level: '進階掌握',
+                def: '把兩種相反或相對的事物放在一起比較，突出彼此的特徵。',
+                keywords: '高與矮、美與醜、成功與失敗',
+                examples: [
+                    '有的人活著，他已經死了；有的人死了，他還活著。',
+                    '哥哥做事總是小心翼翼，弟弟卻常常粗心大意。'
+                ],
+                tip: '對比側重於「意義相反」，使好壞、強弱更鮮明。'
+            },
+            {
+                name: '對偶',
+                level: '進階掌握',
+                def: '用字數相等、結構相同或相似、意義相關的兩個句子或短語成對排列。',
+                keywords: '兩句成對、字數相同',
+                examples: [
+                    '兩個黃鸝鳴翠柳，一行白鷺上青天。',
+                    '書山有路勤為徑，學海無涯苦作舟。'
+                ],
+                tip: '常見於古詩、對聯及格言中。'
+            },
+            {
+                name: '頂真',
+                level: '進階掌握',
+                def: '用前一句的結尾詞語，作為下一句的開頭，使句子環環相扣。',
+                keywords: '前尾接後頭（A→B，B→C）',
+                examples: [
+                    '山腳下有一條小溪，小溪裏有許多小魚，小魚正在快樂地游水。',
+                    '讀書要用心，用心才能記牢，記牢才能運用。'
+                ],
+                tip: '像接龍一樣，非常容易辨認。'
+            },
+            {
+                name: '引用',
+                level: '進階掌握',
+                def: '在文章中引入名言、諺語、詩句或格言，以增強說服力和文化氣息。',
+                keywords: '常配合引號「」及「俗話說」、「古人說」',
+                examples: [
+                    '俗話說：「一分耕耘，一分收穫。」我們必須努力讀書。',
+                    '老師常提醒我們「失敗乃成功之母」，不要輕易放棄。'
+                ],
+                tip: '引用可分為明引（加引號並註明出處）與暗引。'
+            },
+            {
+                name: '雙關',
+                level: '進階掌握',
+                def: '利用詞語的多義性或同音，使一句話同時包含表面和內裏兩種意思。',
+                keywords: '一語雙關（同音或一詞多義）',
+                examples: [
+                    '東邊日出西邊雨，道是無晴卻有晴。（「晴」雙關「情」）',
+                    '這個蘋果很甜，但我心裏更甜。（「甜」雙關味道與心情）'
+                ],
+                tip: '常見於古詩、謎語和幽默對話中。'
+            },
+            {
+                name: '呼告',
+                level: '進階掌握',
+                def: '在文章中突然直接向不在場的人、物或讀者呼喚說話，表達強烈感情。',
+                keywords: '「啊！……」、「朋友們！」、「祖國啊！」',
+                examples: [
+                    '大海啊！你的胸懷是多麼寬廣！',
+                    '同學們，讓我們一起保護我們美麗的地球吧！'
+                ],
+                tip: '通常帶有感歎號或直接稱呼的對象。'
+            },
+            {
+                name: '借代',
+                level: '高小銜接',
+                def: '不直接說出人或事物的名稱，而用與它密切相關的事物（部分、特徵）來代替。',
+                keywords: '紅領巾（代小學生）、白衣天使（代護士）',
+                examples: [
+                    '我們感謝在醫院日夜奔波的白衣天使。',
+                    '兩岸猿聲啼不住，輕舟已過萬重山。（「萬重山」代許多山）'
+                ],
+                tip: '借代與借喻不同：借代是「相關」；借喻是「相似」。'
+            },
+            {
+                name: '襯托',
+                level: '高小銜接',
+                def: '用次要的事物（陪襯）來烘托主要的事物，分「正襯」與「反襯」。',
+                keywords: '以動襯靜、以樂景寫哀情',
+                examples: [
+                    '大雪壓青松，青松挺且直。（以大雪襯托青松的堅強）',
+                    '遠處傳來一兩聲鳥叫，更顯得山林十分寂靜。'
+                ],
+                tip: '襯托的目的是為了突出「主角」的特點。'
+            },
+            {
+                name: '層遞',
+                level: '高小銜接',
+                def: '把三個或以上的事物或道理，按照由小到大、由輕到重、由淺入深的順序排列。',
+                keywords: '遞進順序（先……再……最後……）',
+                examples: [
+                    '讀書能改變自己，能影響家庭，甚至能造福社會。',
+                    '我們要愛惜一粒米，愛惜一碗飯，愛惜所有的糧食。'
+                ],
+                tip: '與排比的分別在於：層遞有明顯的「高低、輕重、大小順序」。'
+            },
+            {
+                name: '擬物',
+                level: '高小銜接',
+                def: '把人當作事物來寫，或把甲事物當作乙事物來寫。',
+                keywords: '賦予人以「動物／物件」的動作',
+                examples: [
+                    '他夾著尾巴逃跑了。（把人比擬作狗）',
+                    '聽到這個好消息，他高興得飛了起來。'
+                ],
+                tip: '與擬人正好相反：擬人是「物當人」，擬物是「人當物」。'
+            },
+            {
+                name: '通感',
+                level: '高小銜接',
+                def: '把視覺、聽覺、嗅覺、味覺、觸覺等不同感官的感受互相轉化描述。',
+                keywords: '聲音很「甜」、歌聲像「清泉一樣涼」',
+                examples: [
+                    '微風過處，送來縷縷清香，彷彿遠處高樓上渺茫的歌聲似的。',
+                    '她的聲音非常甜美，聽起來暖洋洋的。'
+                ],
+                tip: '常見於描寫景物與音樂的優美散文中。'
+            },
+            {
+                name: '互文',
+                level: '高小銜接',
+                def: '在古詩文中，前後兩句的意思互相補充、互相滲透，不能分開獨立理解。',
+                keywords: '秦時明月漢時關',
+                examples: [
+                    '秦時明月漢時關。（意指秦漢時的明月與邊關）',
+                    '開我東閣門，坐我西閣床。（東閣、西閣的門和床都開閉坐過）'
+                ],
+                tip: '閱讀古詩時要特別留意，避免逐字死譯。'
+            },
+            {
+                name: '婉曲',
+                level: '高小銜接',
+                def: '不直接說出本意，而用委婉、含蓄的語言間接表達，以免語氣過於直白或刺耳。',
+                keywords: '含蓄表達（如「百年歸老」代死亡）',
+                examples: [
+                    '爺爺在去年春天安詳地離開了我們。',
+                    '你這次考試似乎還有一點進步的空間。'
+                ],
+                tip: '在日常禮貌對話中非常實用。'
+            },
+            {
+                name: '回文',
+                level: '高小銜接',
+                def: '利用詞語的排列順序，使句子從前往後讀或從後往前讀都通順且產生趣味。',
+                keywords: '正反可讀、詞序倒轉',
+                examples: [
+                    '我愛你，你愛我。',
+                    '人為我，我為人。'
+                ],
+                tip: '能增加句子的韻律感與對稱美。'
+            }
+        ];
+
+        // ==========================================
+        // 6. 互動小測驗題庫（擴充至 24 題）
+        // ==========================================
+        const quizPool = [
+            { q: '下列哪個成語形容「做事半途停止，不能堅持到底」？', options: ['持之以恆', '半途而廢', '一絲不苟', '專心致志'], ans: 1, exp: '「半途而廢」指做事做到一半就停止。' },
+            { q: '「老師是辛勤的園丁，細心灌溉著我們這些小樹苗。」這句用了甚麼修辭手法？', options: ['明喻', '暗喻', '擬人', '反問'], ans: 1, exp: '句中用「是」直接把老師說成園丁，屬於暗喻。' },
+            { q: '下列哪個詞語沒有錯別字？', options: ['迫不急待', '一絲不狗', '亡羊補牢', '專心至志'], ans: 2, exp: '正確寫法為：迫不及待、一絲不苟、專心致志。' },
+            { q: '「春天來了，小花在微風中跳著舞，向過路的人點頭微笑。」這句用了甚麼修辭手法？', options: ['誇張', '明喻', '擬人', '排比'], ans: 2, exp: '把小花賦予人的動作「跳舞」、「點頭微笑」，屬於擬人。' },
+            { q: '「你這樣欺負弱小的同學，難道不感到羞愧嗎？」這句屬於哪一種修辭？', options: ['設問', '反問', '誇張', '對比'], ans: 1, exp: '用疑問語氣表達肯定意思（你應該感到羞愧），屬於反問。' },
+            { q: '下列哪個成語屬於「貶義」？', options: ['胸有成竹', '畫龍點睛', '雪中送炭', '自相矛盾'], ans: 3, exp: '「自相矛盾」比喻前後抵觸，屬於貶義成語。' },
+            { q: '「是誰每天默默守護我們的安全？原來是辛勤的警察叔叔。」這句用了甚麼修辭？', options: ['設問', '反問', '頂真', '引用'], ans: 0, exp: '先提出問題，然後自己回答（自問自答），屬於設問。' },
+            { q: '下列哪個詞語用來形容「急迫得不能再等待」？', options: ['迫不及待', '恍然大悟', '啞口無言', '異口同聲'], ans: 0, exp: '「迫不及待」指非常急迫，不能再等。' },
+            { q: '「教室裏安靜得連一根針掉在地上都能聽得清清楚楚。」這句用了甚麼修辭手法？', options: ['暗喻', '反覆', '誇張', '雙關'], ans: 2, exp: '故意把安靜的程度說得非常極端，屬於誇張。' },
+            { q: '下列哪個詞語是「謙虛」的反義詞？', options: ['誠懇', '寬容', '傲慢', '勤奮'], ans: 2, exp: '「謙虛」的反義詞是「傲慢」。' },
+            { q: '「這篇文章已經很流暢，再加這段話反而是______。」空格應填甚麼成語？', options: ['畫龍點睛', '錦上添花', '畫蛇添足', '一舉兩得'], ans: 2, exp: '做了多餘的事反而弄巧成拙，應填「畫蛇添足」。' },
+            { q: '「山腳下有一條小溪，小溪裏有許多小魚，小魚正在快樂地游水。」這句用了甚麼修辭手法？', options: ['頂真', '對偶', '排比', '借喻'], ans: 0, exp: '前句結尾詞語作後句開頭，屬於「頂真」。' },
+            { q: '下列哪個詞語沒有錯別字？', options: ['再接再勵', '川流不惜', '名符其實', '濫竽充數'], ans: 3, exp: '正確寫法為：再接再厲、川流不息、名副其實。' },
+            { q: '「我們感謝在醫院日夜奔波的白衣天使。」句中「白衣天使」運用了哪種修辭？', options: ['借代', '設問', '反覆', '雙關'], ans: 0, exp: '用特徵「白衣天使」來代替護士，屬於「借代」。' },
+            { q: '下列哪個成語形容「在艱苦環境下仍堅持勤奮讀書」？', options: ['守株待兔', '囊螢映雪', '葉公好龍', '緣木求魚'], ans: 1, exp: '「囊螢映雪」比喻刻苦勤奮讀書。' },
+            { q: '「遠處傳來一兩聲鳥叫，更顯得山林十分寂靜。」這句用了甚麼修辭手法？', options: ['擬人', '反襯（襯托）', '誇張', '層遞'], ans: 1, exp: '以動（鳥叫）來襯托靜（山林寂靜），屬於反襯。' },
+            { q: '「他自己沒本事，只會______，到處嚇唬低年級同學。」空格應填甚麼成語？', options: ['如虎添翼', '狐假虎威', '如魚得水', '胸有成竹'], ans: 1, exp: '倚仗別人的勢力欺壓人，應填「狐假虎威」。' },
+            { q: '下列哪個詞語是「詳細」的反義詞？', options: ['簡略', '細心', '清晰', '寬闊'], ans: 0, exp: '「詳細」的反義詞是「簡略」。' },
+            { q: '「讀書能改變自己，能影響家庭，甚至能造福社會。」這句用了甚麼修辭手法？', options: ['對比', '層遞', '設問', '擬物'], ans: 1, exp: '按照範圍由小到大的順序排列，屬於「層遞」。' },
+            { q: '下列哪個成語沒有錯別字？', options: ['豁然開郎', '刻舟求見', '一暴十寒', '眼花繚亂'], ans: 3, exp: '正確寫法為：豁然開朗、刻舟求劍、一曝十寒。' },
+            { q: '「哥哥做事總是小心翼翼，弟弟卻常常粗心大意。」這句用了甚麼修辭手法？', options: ['對比', '頂真', '反覆', '引用'], ans: 0, exp: '把相反的兩種態度（小心翼翼與粗心大意）並列比較，屬於「對比」。' },
+            { q: '下列哪個成語屬於「褒義」？', options: ['趾高氣揚', '處心積慮', '飲水思源', '大驚小怪'], ans: 2, exp: '「飲水思源」比喻懂得感恩、不忘本，屬於褒義。' },
+            { q: '「聽到這個好消息，他高興得飛了起來。」這句運用了哪種修辭？', options: ['誇張／擬物', '反問', '借代', '雙關'], ans: 0, exp: '把高興的程度誇大至「飛起來」，兼具誇張與擬物效果。' },
+            { q: '「我們不應該______，而要多去看看外面的世界。」空格應填甚麼成語？', options: ['博覽群書', '坐井觀天', '學富五車', '舉一反三'], ans: 1, exp: '「坐井觀天」比喻眼界狹小，所見有限。' }
+        ];
+
+        // ==========================================
+        // 全域狀態與雙語發音工具（粵語 / 國語）
+        // ==========================================
+        let isMaskOn = false;
+        let currentTone = '全部';
+        let currentQuizQuestions = [];
+        let currentVoiceLang = 'zh-HK';
+
+        // 避免將字串嵌入 HTML onclick 屬性時發生引號或換行語法錯誤
+        function safeSpeakAttr(text) {
+            return String(text || '')
+                .replace(/\\/g, '\\\\')
+                .replace(/'/g, "\\'")
+                .replace(/\r?\n/g, ' ');
+        }
+
+        // 切換粵語（zh-HK）或國語（zh-CN）發音模式並儲存設定
+        function setVoiceLang(lang) {
+            const targetLang = lang === 'zh-CN' ? 'zh-CN' : 'zh-HK';
+            currentVoiceLang = targetLang;
+
+            document.querySelectorAll('.voice-lang-btn').forEach(btn => {
+                if (btn.dataset.lang === targetLang) {
+                    btn.classList.add('bg-amber-400', 'text-slate-900', 'font-bold', 'shadow-sm');
+                    btn.classList.remove('text-white', 'hover:bg-sky-700');
+                } else {
+                    btn.classList.remove('bg-amber-400', 'text-slate-900', 'font-bold', 'shadow-sm');
+                    btn.classList.add('text-white', 'hover:bg-sky-700');
+                }
+            });
+
+            try {
+                localStorage.setItem('hk_p4_voice_lang', targetLang);
+            } catch (e) {
+                // 忽略隱私模式或儲存限制錯誤
+            }
+        }
+
+        // 使用 Web Speech API 朗讀指定中文內容
+        function speakText(text) {
+            if (!text) return;
+            try {
+                if (!('speechSynthesis' in window)) return;
+                window.speechSynthesis.cancel();
+
+                const utterance = new SpeechSynthesisUtterance(text);
+                utterance.lang = currentVoiceLang;
+                utterance.rate = 0.95;
+
+                const voices = window.speechSynthesis.getVoices();
+                if (voices && voices.length > 0) {
+                    const matchedVoice = voices.find(v => {
+                        const vLang = (v.lang || '').toLowerCase();
+                        if (currentVoiceLang === 'zh-HK') {
+                            return vLang.includes('zh-hk') || vLang.includes('yue') || vLang.includes('zh-mo');
+                        }
+                        return vLang.includes('zh-cn') || vLang.includes('cmn') || vLang.includes('zh-sg');
+                    });
+                    if (matchedVoice) {
+                        utterance.voice = matchedVoice;
+                    }
+                }
+
+                window.speechSynthesis.speak(utterance);
+            } catch (e) {
+                // 忽略不支援語音合成環境的例外
+            }
+        }
+
+        // ==========================================
+        // 7. 頁面渲染函式
+        // ==========================================
+        function renderTypos(keyword = '') {
+            const grid = document.getElementById('typoGrid');
+            if (!grid) return;
+            const kw = keyword.toLowerCase();
+            const filtered = typoData.filter(item =>
+                !kw || item.wrong.includes(kw) || item.right.includes(kw) || item.tip.includes(kw)
+            );
+            grid.innerHTML = filtered.map(item => `
+                <div class="bg-rose-50/40 border border-rose-100 rounded-xl p-3.5 print-shadow-none flex flex-col justify-between">
+                    <div class="flex items-center justify-between gap-2 mb-1.5">
+                        <span class="text-sm font-bold text-rose-700 line-through">${item.wrong}</span>
+                        <span class="text-slate-400 text-xs">➜</span>
+                        <div class="flex items-center gap-1.5">
+                            <span class="text-base font-black text-emerald-700 ${isMaskOn ? 'mask-text px-2' : ''}" onclick="this.classList.toggle('revealed')">${item.right}</span>
+                            <button type="button" onclick="speakText('${safeSpeakAttr(item.right)}')" class="no-print text-xs px-1.5 py-0.5 rounded bg-white border border-slate-200 hover:bg-eduLight text-eduDark transition" title="朗讀正確詞語">🔊</button>
+                        </div>
+                    </div>
+                    <p class="text-xs text-slate-600">${item.tip}</p>
+                </div>
+            `).join('') || '<p class="text-sm text-slate-400 col-span-full text-center py-6">找不到符合搜尋條件的錯別字。</p>';
+        }
+
+        function renderVocab(keyword = '') {
+            const container = document.getElementById('vocabContainer');
+            const quickNav = document.getElementById('vocabQuickNav');
+            if (!container || !quickNav) return;
+            const kw = keyword.toLowerCase();
+
+            quickNav.innerHTML = vocabData.map(cat => `
+                <a href="#vocab-${cat.id}" class="px-2.5 py-1 rounded-full bg-slate-100 hover:bg-eduLight text-slate-700 text-xs font-medium transition">
+                    ${cat.title.split('、')[1]}
+                </a>
+            `).join('');
+
+            const html = vocabData.map(cat => {
+                const words = cat.words.filter(w => !kw || w.includes(kw) || cat.title.includes(kw));
+                if (words.length === 0) return '';
+                return `
+                    <div id="vocab-${cat.id}" class="border rounded-2xl p-5 shadow-sm print-shadow-none ${cat.color}">
+                        <div class="flex items-center justify-between mb-3">
+                            <h3 class="font-bold text-slate-800 text-base">${cat.title}</h3>
+                            <span class="text-xs font-bold px-2.5 py-0.5 rounded-full ${cat.badge}">${words.length} 個詞彙</span>
+                        </div>
+                        <div class="flex flex-wrap gap-2">
+                            ${words.map(w => `
+                                <button type="button" onclick="speakText('${safeSpeakAttr(w)}')" title="點擊朗讀「${w}」"
+                                    class="bg-white border border-slate-200 hover:border-eduMain hover:bg-sky-50 active:scale-95 px-3 py-1 rounded-lg text-sm font-medium text-slate-800 shadow-sm transition inline-flex items-center gap-1">
+                                    <span>${w}</span>
+                                    <span class="no-print text-[10px] opacity-40">🔊</span>
+                                </button>
+                            `).join('')}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            container.innerHTML = html || '<p class="text-sm text-slate-400 text-center py-8 bg-white rounded-2xl border">找不到符合搜尋條件的詞彙。</p>';
+        }
+
+        function renderIdioms(keyword = '') {
+            const grid = document.getElementById('idiomsGrid');
+            if (!grid) return;
+            const kw = keyword.toLowerCase();
+
+            const filtered = idiomsData.filter(item => {
+                const matchTone = currentTone === '全部' || item.tone === currentTone;
+                const matchKw = !kw || item.idiom.includes(kw) || item.meaning.includes(kw) || item.example.includes(kw);
+                return matchTone && matchKw;
+            });
+
+            grid.innerHTML = filtered.map(item => {
+                let badgeClass = 'bg-slate-100 text-slate-700';
+                if (item.tone === '褒義') badgeClass = 'bg-emerald-100 text-emerald-800';
+                if (item.tone === '貶義') badgeClass = 'bg-rose-100 text-rose-800';
+
+                return `
+                    <div class="bg-white border border-slate-200 rounded-2xl p-4 shadow-sm print-shadow-none flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between gap-2 mb-2">
+                                <div class="flex items-center gap-2">
+                                    <h3 class="text-lg font-black text-eduDark">${item.idiom}</h3>
+                                    <button type="button" onclick="speakText('${safeSpeakAttr(item.idiom)}')" class="no-print text-xs px-1.5 py-0.5 rounded bg-sky-50 border border-sky-200 hover:bg-eduLight text-eduDark transition" title="朗讀成語">🔊</button>
+                                </div>
+                                <span class="text-xs font-bold px-2 py-0.5 rounded-full ${badgeClass}">${item.tone}</span>
+                            </div>
+                            <p class="text-sm text-slate-700 mb-2 leading-relaxed">
+                                <span class="font-bold text-slate-500 text-xs">釋義：</span>
+                                <span class="${isMaskOn ? 'mask-text px-1' : ''}" onclick="this.classList.toggle('revealed')">${item.meaning}</span>
+                            </p>
+                        </div>
+                        <p class="text-xs text-slate-600 bg-slate-50 p-2.5 rounded-xl border border-slate-100 leading-relaxed flex items-start justify-between gap-2">
+                            <span><span class="font-bold text-eduMain">例：</span>${item.example}</span>
+                            <button type="button" onclick="speakText('${safeSpeakAttr(item.example)}')" class="no-print shrink-0 text-[11px] px-1.5 py-0.5 rounded bg-white border border-slate-200 hover:bg-eduLight text-eduDark transition" title="朗讀例句">🔊</button>
+                        </p>
+                    </div>
+                `;
+            }).join('') || '<p class="text-sm text-slate-400 col-span-full text-center py-8 bg-white rounded-2xl border">找不到符合條件的成語。</p>';
+        }
+
+        function renderRhetoric(keyword = '') {
+            const grid = document.getElementById('rhetoricGrid');
+            if (!grid) return;
+            const kw = keyword.toLowerCase();
+
+            const filtered = rhetoricData.filter(item =>
+                !kw || item.name.includes(kw) || item.def.includes(kw) || item.keywords.includes(kw) || item.examples.some(e => e.includes(kw))
+            );
+
+            grid.innerHTML = filtered.map(item => `
+                <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm print-shadow-none space-y-2.5">
+                    <div class="flex items-center justify-between border-b pb-2">
+                        <div class="flex items-center gap-2">
+                            <h3 class="text-lg font-black text-eduDark">${item.name}</h3>
+                            <button type="button" onclick="speakText('${safeSpeakAttr(item.name)}')" class="no-print text-xs px-1.5 py-0.5 rounded bg-sky-50 border border-sky-200 hover:bg-eduLight text-eduDark transition" title="朗讀修辭名稱">🔊</button>
+                        </div>
+                        <span class="text-xs font-bold px-2.5 py-0.5 rounded-full ${item.level === '必學基礎' ? 'bg-eduLight text-eduDark' : 'bg-purple-100 text-purple-800'}">${item.level}</span>
+                    </div>
+                    <p class="text-sm text-slate-700 leading-relaxed">
+                        <span class="font-bold text-slate-500">定義：</span>
+                        <span class="${isMaskOn ? 'mask-text px-1' : ''}" onclick="this.classList.toggle('revealed')">${item.def}</span>
+                    </p>
+                    <p class="text-xs text-slate-600">
+                        <span class="font-bold text-eduMain">辨識關鍵詞：</span>${item.keywords}
+                    </p>
+                    <div class="bg-sky-50/60 p-3 rounded-xl border border-sky-100 space-y-1.5">
+                        ${item.examples.map(ex => `
+                            <div class="flex items-start justify-between gap-2">
+                                <p class="text-xs text-slate-700 leading-relaxed">• ${ex}</p>
+                                <button type="button" onclick="speakText('${safeSpeakAttr(ex)}')" class="no-print shrink-0 text-[10px] px-1.5 py-0.5 rounded bg-white border border-sky-200 hover:bg-eduLight text-eduDark transition" title="朗讀例句">🔊</button>
+                            </div>
+                        `).join('')}
+                    </div>
+                    <p class="text-xs text-amber-800 bg-amber-50 p-2 rounded-lg border border-amber-200">
+                        <strong>易錯提醒：</strong>${item.tip}
+                    </p>
+                </div>
+            `).join('') || '<p class="text-sm text-slate-400 col-span-full text-center py-8 bg-white rounded-2xl border">找不到符合搜尋條件的修辭手法。</p>';
+        }
+
+        function initQuiz() {
+            const container = document.getElementById('quizContainer');
+            const resultBox = document.getElementById('quizResultBox');
+            const submitBtn = document.getElementById('submitQuizBtn');
+            if (!container || !resultBox || !submitBtn) return;
+
+            resultBox.classList.add('hidden');
+            submitBtn.classList.remove('hidden');
+
+            // 隨機抽選 10 題
+            const shuffled = [...quizPool].sort(() => Math.random() - 0.5);
+            currentQuizQuestions = shuffled.slice(0, 10);
+
+            container.innerHTML = currentQuizQuestions.map((item, idx) => `
+                <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/60" id="q-box-${idx}">
+                    <p class="font-bold text-slate-800 mb-3 text-sm sm:text-base">${idx + 1}. ${item.q}</p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                        ${item.options.map((opt, optIdx) => `
+                            <label class="flex items-center gap-2 p-2.5 rounded-lg border border-slate-200 bg-white hover:bg-sky-50 cursor-pointer transition text-sm">
+                                <input type="radio" name="q${idx}" value="${optIdx}" class="accent-eduMain">
+                                <span>${opt}</span>
+                            </label>
+                        `).join('')}
+                    </div>
+                    <p id="q-exp-${idx}" class="hidden mt-3 text-xs font-medium p-2 rounded-lg"></p>
+                </div>
+            `).join('');
+        }
+
+        function gradeQuiz() {
+            let score = 0;
+            currentQuizQuestions.forEach((item, idx) => {
+                const selected = document.querySelector(`input[name="q${idx}"]:checked`);
+                const expEl = document.getElementById(`q-exp-${idx}`);
+                const box = document.getElementById(`q-box-${idx}`);
+                expEl.classList.remove('hidden');
+
+                if (selected && parseInt(selected.value, 10) === item.ans) {
+                    score += 10;
+                    box.className = 'p-4 rounded-xl border-2 border-emerald-400 bg-emerald-50/40';
+                    expEl.className = 'mt-3 text-xs font-bold p-2 rounded-lg bg-emerald-100 text-emerald-800';
+                    expEl.textContent = `✅ 答對了！解析：${item.exp}`;
+                } else {
+                    box.className = 'p-4 rounded-xl border-2 border-rose-300 bg-rose-50/40';
+                    expEl.className = 'mt-3 text-xs font-bold p-2 rounded-lg bg-rose-100 text-rose-800';
+                    expEl.textContent = `❌ 正確答案是「${item.options[item.ans]}」。解析：${item.exp}`;
+                }
+            });
+
+            document.getElementById('quizScore').textContent = score;
+            const feedback = document.getElementById('quizFeedback');
+            if (score >= 90) feedback.textContent = '太棒了！你已經非常熟練小四中文重點！';
+            else if (score >= 60) feedback.textContent = '做得不錯！溫習一下錯題會更上一層樓！';
+            else feedback.textContent = '加油！建議先重溫詞彙、成語與修辭手冊再挑戰一次。';
+
+            document.getElementById('quizResultBox').classList.remove('hidden');
+            document.getElementById('submitQuizBtn').classList.add('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // ==========================================
+        // 8. 互動控制（分頁、遮罩、搜尋、篩選、字體大小）
+        // ==========================================
+        function setFontSize(size) {
+            const validSizes = ['sm', 'md', 'lg', 'xl'];
+            const targetSize = validSizes.includes(size) ? size : 'md';
+            const htmlEl = document.documentElement;
+
+            validSizes.forEach(s => htmlEl.classList.remove(`font-size-${s}`));
+            htmlEl.classList.add(`font-size-${targetSize}`);
+
+            document.querySelectorAll('.font-size-btn').forEach(btn => {
+                if (btn.dataset.size === targetSize) {
+                    btn.classList.add('bg-amber-400', 'text-slate-900', 'font-bold', 'shadow-sm');
+                    btn.classList.remove('text-white', 'hover:bg-sky-700');
+                } else {
+                    btn.classList.remove('bg-amber-400', 'text-slate-900', 'font-bold', 'shadow-sm');
+                    btn.classList.add('text-white', 'hover:bg-sky-700');
+                }
+            });
+
+            try {
+                localStorage.setItem('hk_p4_font_size', targetSize);
+            } catch (e) {
+                // 忽略瀏覽器隱私模式或無法寫入 localStorage 的錯誤
+            }
+        }
+
+        function switchTab(tabName) {
+            document.querySelectorAll('.tab-section').forEach(sec => sec.classList.add('hidden'));
+            document.getElementById(`section-${tabName}`).classList.remove('hidden');
+
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                if (btn.dataset.tab === tabName) {
+                    btn.className = 'tab-btn active px-4 py-1.5 rounded-t-lg bg-white text-eduDark font-bold whitespace-nowrap transition';
+                } else {
+                    btn.className = 'tab-btn px-4 py-1.5 rounded-t-lg bg-white/10 text-white hover:bg-white/20 whitespace-nowrap transition';
+                }
+            });
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function toggleMaskMode() {
+            isMaskOn = !isMaskOn;
+            const btn = document.getElementById('toggleMaskBtn');
+            if (isMaskOn) {
+                btn.classList.replace('bg-sky-700', 'bg-rose-600');
+                btn.querySelector('span').textContent = '溫習遮罩：開';
+            } else {
+                btn.classList.replace('bg-rose-600', 'bg-sky-700');
+                btn.querySelector('span').textContent = '溫習遮罩';
+            }
+            const kw = document.getElementById('globalSearch').value.trim();
+            renderTypos(kw);
+            renderIdioms(kw);
+            renderRhetoric(kw);
+        }
+
+        function clearSearch() {
+            document.getElementById('globalSearch').value = '';
+            document.getElementById('searchBanner').classList.add('hidden');
+            renderTypos('');
+            renderVocab('');
+            renderIdioms('');
+            renderRhetoric('');
+        }
+
+        // 初始化事件綁定
+        document.addEventListener('DOMContentLoaded', () => {
+            // 讀取並套用儲存的字體大小（預設為 md）
+            let savedSize = 'md';
+            try {
+                savedSize = localStorage.getItem('hk_p4_font_size') || 'md';
+            } catch (e) {}
+            setFontSize(savedSize);
+
+            // 讀取並套用儲存的發音語言（預設為粵語 zh-HK）
+            let savedLang = 'zh-HK';
+            try {
+                savedLang = localStorage.getItem('hk_p4_voice_lang') || 'zh-HK';
+            } catch (e) {}
+            setVoiceLang(savedLang);
+
+            renderTypos();
+            renderVocab();
+            renderIdioms();
+            renderRhetoric();
+            initQuiz();
+
+            // 分頁按鈕
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+            });
+
+            // 成語感情色彩篩選按鈕
+            document.querySelectorAll('.idiom-filter-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    currentTone = btn.dataset.tone;
+                    document.querySelectorAll('.idiom-filter-btn').forEach(b => {
+                        b.classList.remove('bg-eduDark', 'text-white', 'shadow-sm');
+                    });
+                    btn.classList.add('bg-eduDark', 'text-white', 'shadow-sm');
+                    renderIdioms(document.getElementById('globalSearch').value.trim());
+                });
+            });
+
+            // 全域即時搜尋
+            document.getElementById('globalSearch').addEventListener('input', (e) => {
+                const kw = e.target.value.trim();
+                const banner = document.getElementById('searchBanner');
+                if (kw) {
+                    banner.classList.remove('hidden');
+                    document.getElementById('searchKeyword').textContent = kw;
+                } else {
+                    banner.classList.add('hidden');
+                }
+                renderTypos(kw);
+                renderVocab(kw);
+                renderIdioms(kw);
+                renderRhetoric(kw);
+            });
+        });
+    </script>
+</body>
+</html>
